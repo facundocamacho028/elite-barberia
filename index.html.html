@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100e">
+  <meta name="description" content="Cortes modernos, cuidado de barba y atención personalizada en Elite Barbería, Montevideo.">
+  <title>Elite Barbería | Estilo con carácter</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --color-fondo: #11100e;
+      --color-superficie: #1b1916;
+      --color-superficie-clara: #24211c;
+      --color-texto: #f7f3eb;
+      --color-secundario: #c9c1b4;
+      --color-dorado: #d7b574;
+      --color-borde: rgb(215 181 116 / 25%);
+      --ancho-contenido: 1120px;
+      --radio: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--color-fondo);
+      color: var(--color-texto);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--color-dorado);
+      outline-offset: 4px;
+    }
+
+    .contenedor {
+      width: min(var(--ancho-contenido), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .encabezado {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid var(--color-borde);
+      background: rgb(17 16 14 / 94%);
+      backdrop-filter: blur(12px);
+    }
+
+    .barra-navegacion {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      color: var(--color-dorado);
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .enlaces {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 26px;
+    }
+
+    .enlaces a {
+      color: var(--color-secundario);
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .enlaces a:hover {
+      color: var(--color-dorado);
+    }
+
+    .portada {
+      display: flex;
+      min-height: min(680px, calc(100svh - 76px));
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgb(17 16 14 / 96%) 0%, rgb(17 16 14 / 78%) 48%, rgb(17 16 14 / 25%) 100%),
+        url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85")
+          center 48% / cover;
+    }
+
+    .contenido-portada {
+      max-width: 650px;
+      padding-block: 96px;
+    }
+
+    .sobretitulo {
+      margin: 0 0 14px;
+      color: var(--color-dorado);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 620px;
+      margin-bottom: 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.8rem, 7vw, 5.25rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+    }
+
+    .contenido-portada > p:not(.sobretitulo) {
+      max-width: 520px;
+      margin-bottom: 30px;
+      color: #e0d9ce;
+      font-size: 1.08rem;
+    }
+
+    .grupo-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .boton {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border: 1px solid var(--color-dorado);
+      border-radius: 6px;
+      background: var(--color-dorado);
+      color: #17130c;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .boton:hover {
+      transform: translateY(-2px);
+      background: #ead4a6;
+    }
+
+    .boton-secundario {
+      background: transparent;
+      color: var(--color-texto);
+    }
+
+    .boton-secundario:hover {
+      background: var(--color-dorado);
+      color: #17130c;
+    }
+
+    .seccion {
+      padding-block: clamp(64px, 9vw, 104px);
+    }
+
+    .encabezado-seccion {
+      max-width: 620px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+
+    .encabezado-seccion h2 {
+      margin-bottom: 12px;
+      color: var(--color-dorado);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .encabezado-seccion p {
+      margin-bottom: 0;
+      color: var(--color-secundario);
+    }
+
+    .rejilla-servicios {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .tarjeta-servicio {
+      display: flex;
+      min-height: 250px;
+      flex-direction: column;
+      padding: 30px;
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio);
+      background: linear-gradient(145deg, var(--color-superficie-clara), var(--color-superficie));
+    }
+
+    .tarjeta-servicio h3 {
+      margin-bottom: 12px;
+      color: var(--color-dorado);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+    }
+
+    .tarjeta-servicio p {
+      margin-bottom: 24px;
+      color: var(--color-secundario);
+    }
+
+    .precio {
+      margin-top: auto;
+      color: var(--color-texto);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .fondo-alternativo {
+      background: #171512;
+    }
+
+    .rejilla-galeria {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .rejilla-galeria img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio);
+      object-fit: cover;
+      transition: transform 220ms ease, filter 220ms ease;
+    }
+
+    .rejilla-galeria img:hover {
+      transform: translateY(-4px);
+      filter: brightness(1.08);
+    }
+
+    .reserva {
+      max-width: 580px;
+      margin-inline: auto;
+      padding: clamp(24px, 5vw, 40px);
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio);
+      background: var(--color-superficie);
+    }
+
+    .campos-reserva {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .campo {
+      display: grid;
+      gap: 8px;
+    }
+
+    .campo label {
+      color: var(--color-dorado);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .campo input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid #554d40;
+      border-radius: 6px;
+      background: var(--color-fondo);
+      color: var(--color-texto);
+      font: inherit;
+    }
+
+    .nota-reserva {
+      margin: 20px 0 0;
+      color: var(--color-secundario);
+      font-size: 0.88rem;
+    }
+
+    .contacto {
+      background: var(--color-superficie);
+      text-align: center;
+    }
+
+    .datos-contacto {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 26px;
+      color: var(--color-secundario);
+    }
+
+    .datos-contacto p {
+      margin-bottom: 0;
+    }
+
+    .pie {
+      padding: 24px;
+      color: #a9a195;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .pie p {
+      margin: 0;
+    }
+
+    @media (max-width: 760px) {
+      .barra-navegacion {
+        min-height: 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding-block: 16px;
+      }
+
+      .enlaces {
+        justify-content: center;
+        gap: 6px 18px;
+      }
+
+      .portada {
+        min-height: 600px;
+        background-position: 58% center;
+      }
+
+      .contenido-portada {
+        padding-block: 80px;
+      }
+
+      .rejilla-servicios,
+      .rejilla-galeria {
+        grid-template-columns: 1fr;
+      }
+
+      .tarjeta-servicio {
+        min-height: 0;
+      }
+
+      .rejilla-galeria img {
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .contenedor {
+        width: min(100% - 32px, var(--ancho-contenido));
+      }
+
+      .portada {
+        min-height: 560px;
+        background-image:
+          linear-gradient(90deg, rgb(17 16 14 / 92%), rgb(17 16 14 / 60%)),
+          url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80");
+      }
+
+      .grupo-botones,
+      .grupo-botones .boton {
+        width: 100%;
+      }
+
+      .campos-reserva {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="encabezado">
+    <div class="contenedor barra-navegacion">
+      <a class="logo" href="#inicio">ELITE BARBERÍA</a>
+      <nav class="enlaces" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#reservas">Reservas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada" id="inicio" aria-labelledby="titulo-principal">
+      <div class="contenedor">
+        <div class="contenido-portada">
+          <p class="sobretitulo">Montevideo · Desde 2018</p>
+          <h1 id="titulo-principal">Tu estilo, nuestra pasión.</h1>
+          <p>
+            Una experiencia de barbería profesional: cortes modernos,
+            atención personalizada y elegancia en cada detalle.
+          </p>
+          <div class="grupo-botones">
+            <a class="boton" href="#servicios">Ver servicios</a>
+            <a class="boton boton-secundario" href="#reservas">Reservar turno</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="servicios" aria-labelledby="titulo-servicios">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="sobretitulo">Cuidado a tu medida</p>
+          <h2 id="titulo-servicios">Nuestros servicios</h2>
+          <p>Un buen corte empieza por escuchar lo que buscas.</p>
+        </div>
+
+        <div class="rejilla-servicios">
+          <article class="tarjeta-servicio">
+            <h3>Corte clásico</h3>
+            <p>Un corte elegante y personalizado para tu estilo.</p>
+            <span class="precio">$400</span>
+          </article>
+
+          <article class="tarjeta-servicio">
+            <h3>Arreglo de barba</h3>
+            <p>Perfilado y cuidado para una apariencia impecable.</p>
+            <span class="precio">$300</span>
+          </article>
+
+          <article class="tarjeta-servicio">
+            <h3>Corte premium</h3>
+            <p>Una experiencia completa con atención especial.</p>
+            <span class="precio">$600</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion fondo-alternativo" id="galeria" aria-labelledby="titulo-galeria">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="sobretitulo">El detalle hace la diferencia</p>
+          <h2 id="titulo-galeria">Nuestro trabajo</h2>
+        </div>
+
+        <div class="rejilla-galeria">
+          <img
+            src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80"
+            alt="Barbero trabajando en un corte"
+            loading="lazy"
+            decoding="async">
+
+          <img
+            src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=80"
+            alt="Detalle de un corte de cabello"
+            loading="lazy"
+            decoding="async">
+
+          <img
+            src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80"
+            alt="Interior de una barbería"
+            loading="lazy"
+            decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="reservas" aria-labelledby="titulo-reservas">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="sobretitulo">Te esperamos</p>
+          <h2 id="titulo-reservas">Reservá tu turno</h2>
+          <p>Elegí el día y horario que prefieras.</p>
+        </div>
+
+        <form class="reserva" aria-describedby="nota-reserva">
+          <div class="campos-reserva">
+            <div class="campo">
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" name="fecha" required>
+            </div>
+
+            <div class="campo">
+              <label for="hora">Horario</label>
+              <input type="time" id="hora" name="hora" required>
+            </div>
+          </div>
+
+          <p class="nota-reserva" id="nota-reserva">
+            Para confirmar una reserva, contactanos por teléfono. El formulario
+            todavía no envía solicitudes.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <p class="sobretitulo">Estamos en Montevideo</p>
+          <h2 id="titulo-contacto">Pasá a visitarnos</h2>
+        </div>
+
+        <div class="datos-contacto">
+          <p>Montevideo, Uruguay</p>
+          <p>Lunes a sábado: 9:00 a 19:00</p>
+          <p>Teléfono: <a href="tel:+59899000000">099 000 000</a></p>
+        </div>
+
+        <a class="boton" href="mailto:contacto@ejemplo.com">Escribir por correo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Elite Barbería © 2026 · Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>
